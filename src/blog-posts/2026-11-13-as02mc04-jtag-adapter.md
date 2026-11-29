@@ -3,7 +3,7 @@ title: "A JTAG adapter for the Alibaba AS02MC04 FPGA card"
 desc: "A small board that plugs a Digilent HS3 onto the card's 6-pin JTAG header."
 metaDesc: "A small JLCPCB-assembled adapter between the Digilent JTAG-HS3 and the 6-pin 1.8 V JTAG header of the Alibaba Cloud AS02MC04 (Xilinx XCKU3P) FPGA card: pinout, protection parts, what it cost and the first test on the real card."
 date: 2026-11-13T22:00+11:00
-edit: 2026-11-22T16:45+11:00
+edit: 2026-11-30T03:05+11:00
 thumbnail: "thumb.png"
 tags: ["FPGA", "JTAG", "AS02MC04", "XCKU3P", "Digilent HS3", "KiCad", "JLCPCB", "PCB"]
 id: "2026-11-13-as02mc04-jtag-adapter"
@@ -14,7 +14,7 @@ I wanted to have some fun with an FPGA, so I bought an Alibaba Cloud AS02MC04 on
 I could have used six jumper wires. But one of the six pins is the card's 1.8 V rail, and I did not trust myself to get the wires right every time, so I had a small board made.
 
 > [!NOTE]
-> Update, 22 November: the boards have arrived and the first one works. The HS3 reads the FPGA's device ID through it. The details are in [Does it work](#does-it-work) at the end. The pictures of the board are still 3D renders from KiCad, not photos.
+> Update, 22 November: the boards have arrived and the first one works. The HS3 reads the FPGA's device ID through it. The details are in [Does it work](#does-it-work) at the end. There are photos of the real board there too. The other pictures of the board are 3D renders from KiCad.
 
 ![Renders of the adapter from five angles](showcase.webp)
 
@@ -116,7 +116,11 @@ The settings I used: FR-4, 2 layers, 1.6 mm, 1 oz copper, lead-free HASL, tented
 
 ## Does it work
 
-The boards were ordered on 13 November and I had one plugged in on 22 November. The card is in a PCIe slot in a server running Ubuntu 24.04, with the adapter on J4 and the HS3 on the adapter.
+The boards were ordered on 13 November and I had one plugged in on 22 November. Here is one of them, front and back:
+
+![Photos of the front and back of a real adapter board](photo_front_back.webp)
+
+The card is in a PCIe slot in a server running Ubuntu 24.04, with the adapter on J4 and the HS3 on the adapter.
 
 The plan was to use openFPGALoader, but it is not installed on that server and OpenOCD 0.12.0 is, so Claude logged in over SSH and used that instead, at the same cautious 6 MHz:
 
@@ -141,4 +145,4 @@ The very first scan did print an error. Without the `jtag newtap` line OpenOCD h
 
 The server also sees the card on PCIe, as an Ethernet controller with the ID `dabc:1017`, so the image it shipped with is still running.
 
-So the adapter does its job. Reading the ID uses all four JTAG signals and the 1.8 V reference, which are the same connections that loading a design uses. I have not loaded a bitstream through it yet, and I have not plugged it on backwards to try the reverse protection and the LED. Real photos are still to come.
+So the adapter does its job. Reading the ID uses all four JTAG signals and the 1.8 V reference, which are the same connections that loading a design uses. I have not loaded a bitstream through it yet, and I have not plugged it on backwards to try the reverse protection and the LED.
