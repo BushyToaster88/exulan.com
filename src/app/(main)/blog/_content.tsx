@@ -23,7 +23,10 @@ function BlogListEntry({ post }: { readonly post: BlogPost }) {
 		<Link
 			key={post.id}
 			href={`/blog/${post.id}`}
-			className={clsx(GRAYSCALE_BACKDROP, "group flex flex-col sm:flex-row sm:items-center sm:min-h-50 gap-4 border border-theme-fg-3 rounded-lg p-3 hover:border-theme-fg-1 transition-colors")}
+			className={clsx(
+				GRAYSCALE_BACKDROP,
+				"group flex flex-col sm:flex-row sm:items-center sm:min-h-50 gap-4 border border-theme-fg-3 rounded-lg p-3 hover:border-theme-fg-1 transition-colors",
+			)}
 		>
 			<div className="min-w-0 flex-1">
 				<h2 className="text-xl font-semibold group-hover:text-theme-fg-0 transition-colors">
