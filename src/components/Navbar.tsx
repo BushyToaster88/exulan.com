@@ -1,6 +1,7 @@
 "use client"
 
 import clsx from "clsx"
+import { ArrowUpRight } from "lucide-react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 
@@ -46,6 +47,20 @@ export function Navbar() {
 						</NavigationMenuItem>
 					)
 				})}
+
+				<NavigationMenuItem>
+					<NavigationMenuLink
+						href="https://exuael.com/"
+						target="_blank"
+						rel="noopener"
+						title="Exuael: my VPS hosting site"
+						className="h-12 rounded-none flex-row items-center gap-1.5 text-theme-fg-1 hover:text-theme-fg-0 hover:bg-[unset] focus:bg-[unset]"
+					>
+						<img src="/assets/exuael-icon.png" alt="" width={16} height={16} className="size-4" />
+						Exuael
+						<ArrowUpRight className="size-3.5 opacity-70" aria-hidden />
+					</NavigationMenuLink>
+				</NavigationMenuItem>
 			</NavigationMenuList>
 		</NavigationMenu>
 	)
