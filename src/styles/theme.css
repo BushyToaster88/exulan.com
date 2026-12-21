@@ -122,6 +122,19 @@
 	--ui-disabled-overlay: rgb(0 0 0 / 0.40);
 }
 
+/*
+ * Font stacks use generic families only. Some Linux setups (a fontconfig rule that prepends
+ * "Noto Color Emoji" to every named font, seen in Tor Browser and Firefox) make Firefox draw
+ * digits and spaces with the emoji font whenever a stack names a specific system font such as
+ * Arial or "Segoe UI": numbers turn faint and every space goes extra wide. Generic families
+ * (system-ui, sans-serif, monospace) are not affected, and system-ui is already the OS's own UI
+ * font (Segoe UI on Windows, San Francisco on macOS), so normal visitors see the same text.
+ */
+@theme {
+	--font-sans: system-ui, sans-serif, emoji;
+	--font-mono: monospace, emoji;
+}
+
 @theme inline {
 	/* Main colors */
 	--color-theme-bg-0: var(--color-theme-bg-0);
