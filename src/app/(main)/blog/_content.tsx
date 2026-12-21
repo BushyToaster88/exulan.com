@@ -23,9 +23,9 @@ function BlogListEntry({ post }: { readonly post: BlogPost }) {
 		<Link
 			key={post.id}
 			href={`/blog/${post.id}`}
-			className={clsx(GRAYSCALE_BACKDROP, "h-50 group flex items-center gap-4 border border-theme-fg-3 rounded-lg p-3 hover:border-theme-fg-1 transition-colors")}
+			className={clsx(GRAYSCALE_BACKDROP, "group flex flex-col sm:flex-row sm:items-center sm:min-h-50 gap-4 border border-theme-fg-3 rounded-lg p-3 hover:border-theme-fg-1 transition-colors")}
 		>
-			<div className="min-w-0 flex-1 h-full">
+			<div className="min-w-0 flex-1">
 				<h2 className="text-xl font-semibold group-hover:text-theme-fg-0 transition-colors">
 					{post.metadata.title}
 				</h2>
@@ -47,7 +47,7 @@ function BlogListEntry({ post }: { readonly post: BlogPost }) {
 				<img
 					src={`/assets/blogs/${post.id}/${thumbnail}`}
 					alt={`${post.metadata.title} thumbnail`}
-					className="h-full shrink-0 rounded-md border border-theme-bg-2 object-cover"
+					className="order-first sm:order-none w-full sm:w-2/5 h-auto shrink-0 rounded-md border border-theme-bg-2 object-contain"
 					loading="eager"
 					decoding="sync"
 				/>
