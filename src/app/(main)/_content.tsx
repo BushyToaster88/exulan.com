@@ -81,9 +81,8 @@ export default function HomeContent() {
 					</p>
 					<p>I love owning my own equipment, running and managing servers, hosting Tor relays, and seeding torrents.</p>
 					<p>
-						I also run{" "}
-						<a href="https://exuael.com/" className="underline" target="_blank" rel="noopener">Exuael</a>, where you can deploy KVM VPSes on Proxmox in Melbourne. Boot
-						your own ISO and pay per second.
+						I also run <a href="https://exuael.com/" className="underline" target="_blank" rel="noopener">a VPS site</a>{" "}
+						that offers free VPSes in Australia. Does require payment verification though.
 					</p>
 					<p>
 						This website and the tiling animation were forked from{" "}
